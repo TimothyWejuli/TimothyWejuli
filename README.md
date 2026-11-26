@@ -83,7 +83,7 @@ Azure services deployed and tested through the Azure portal, each with a video w
 | Confirm the endpoint was live before adding content | Browser test, HTTP 404 `WebContentNotFound` |
 | Upload the site and confirm it loads over HTTPS | Blob upload, `index.html`, primary endpoint |
 
-### Lab 3: Azure SQL Database with Key Vault and Managed Identity
+### Lab 3: Modernize to SQL PaaS (Azure SQL Database, Key Vault, and Managed Identity)
 
 [View the project repository](https://github.com/TimothyWejuli/azure-sql-keyvault-managed-identity-lab) · [Watch the video walkthrough](https://www.loom.com/share/b808c626ccc44ec2b4497085ea4515ab)
 
