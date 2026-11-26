@@ -66,6 +66,38 @@ Azure environments deployed and managed with Terraform, focused on access contro
 | Validate compliance and export an audit report | PowerShell, `Invoke-AzVMPatchAssessment`, JSON |
 | Troubleshoot vCPU quota limits and VM delete errors | Azure CLI, `terraform plan` / `apply` / `destroy` |
 
+## Azure Platform Labs (Portal)
+
+Azure services deployed and tested through the Azure portal, each with a video walkthrough, architecture diagram, and screenshot evidence.
+
+### Lab 1: Static Website on Azure Blob Storage
+
+[View the project repository](https://github.com/TimothyWejuli/azure-static-website-blob-storage) · [Watch the video walkthrough](https://www.loom.com/share/279edbc7aeb345e38c348704a3ba55b2)
+
+**Business problem:** Running a VM just to serve a simple web page means patching an operating system, configuring a web server, and paying for compute that sits idle. This lab serves the site straight from Blob Storage, so there is no server to manage.
+
+| Focus | Tools and technologies |
+| --- | --- |
+| Create a low-cost storage account in its own resource group | Azure Storage, Standard performance, LRS |
+| Turn on static website hosting with an index and error document | Static website hosting, `$web` container |
+| Confirm the endpoint was live before adding content | Browser test, HTTP 404 `WebContentNotFound` |
+| Upload the site and confirm it loads over HTTPS | Blob upload, `index.html`, primary endpoint |
+
+### Lab 3: Azure SQL Database with Key Vault and Managed Identity
+
+[View the project repository](https://github.com/TimothyWejuli/azure-sql-keyvault-managed-identity-lab) · [Watch the video walkthrough](https://www.loom.com/share/b808c626ccc44ec2b4497085ea4515ab)
+
+**Business problem:** A web server that keeps the database password in a file hands that password to anyone who gets onto the server. This lab moves the database to Azure SQL, stores the password in Key Vault, and gives the web server read-only access to it without any stored credentials.
+
+| Focus | Tools and technologies |
+| --- | --- |
+| Replace a self-managed database VM with a managed database | Azure SQL Database, logical SQL server |
+| Store the database admin password as a secret | Azure Key Vault, Azure RBAC, Key Vault Administrator |
+| Give the web server its own identity with read-only secret access | System-assigned managed identity, Key Vault Secrets User |
+| Prove the identity can read the secret but not change it | `curl`, Azure Instance Metadata Service, HTTP 200 and 403 |
+| Check that the web server can reach the SQL server | Bash `/dev/tcp` test on port 1433 |
+| Troubleshoot SSH key and vault name errors | OpenSSH, PowerShell, `ssh -i` |
+
 ## System Administration and Security Labs
 
 Hands-on administration of Windows Server, Active Directory, Linux, and security monitoring tools.
