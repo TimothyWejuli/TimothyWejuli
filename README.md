@@ -70,7 +70,7 @@ Azure environments deployed and managed with Terraform, focused on access contro
 
 Azure services deployed and tested through the Azure portal, each with a video walkthrough, architecture diagram, and screenshot evidence.
 
-### Lab 1: Static Website on Azure Blob Storage
+### Static Website on Azure Blob Storage
 
 [View the project repository](https://github.com/TimothyWejuli/azure-static-website-blob-storage) · [Watch the video walkthrough](https://www.loom.com/share/279edbc7aeb345e38c348704a3ba55b2)
 
@@ -83,7 +83,7 @@ Azure services deployed and tested through the Azure portal, each with a video w
 | Confirm the endpoint was live before adding content | Browser test, HTTP 404 `WebContentNotFound` |
 | Upload the site and confirm it loads over HTTPS | Blob upload, `index.html`, primary endpoint |
 
-### Lab 3: Modernize to SQL PaaS (Azure SQL Database, Key Vault, and Managed Identity)
+### Modernize to SQL PaaS
 
 [View the project repository](https://github.com/TimothyWejuli/azure-sql-keyvault-managed-identity-lab) · [Watch the video walkthrough](https://www.loom.com/share/b808c626ccc44ec2b4497085ea4515ab)
 
@@ -97,6 +97,22 @@ Azure services deployed and tested through the Azure portal, each with a video w
 | Prove the identity can read the secret but not change it | `curl`, Azure Instance Metadata Service, HTTP 200 and 403 |
 | Check that the web server can reach the SQL server | Bash `/dev/tcp` test on port 1433 |
 | Troubleshoot SSH key and vault name errors | OpenSSH, PowerShell, `ssh -i` |
+
+### Implementing Governance and Security Hardening
+
+[View the project repository](https://github.com/TimothyWejuli/implementing-governance-and-security-hardening) · [Watch the video walkthrough](https://www.loom.com/share/f1a71965c3be4a1684d708f59747fd54)
+
+**Business problem:** A new team member with too much access, an oversized VM, or a forgotten resource can each cause a security incident or a surprise bill. This lab puts three controls on one resource group so a new user can look but not change anything, only an approved VM size can be deployed, and the admin gets an email before spending gets out of hand. Each control is mapped to the NIST Cybersecurity Framework.
+
+| Focus | Tools and technologies |
+| --- | --- |
+| Create a test user with no access by default | Microsoft Entra ID |
+| Give the user view-only access to one resource group | Azure RBAC, built-in Reader role |
+| Prove the user cannot create resources | Separate browser session, `AuthorizationFailed` |
+| Allow only one approved VM size | Azure Policy, "Allowed virtual machine size SKUs", `Standard_B1s` |
+| Prove the policy blocks other sizes, even for the Owner | VM Review + create, `RequestDisallowedByPolicy` |
+| Alert before spending reaches $50 a month | Cost Management budget, 80% actual and 100% forecasted alerts |
+| Remove the resource group and test user after testing | Azure Portal, Microsoft Entra ID |
 
 ## System Administration and Security Labs
 
