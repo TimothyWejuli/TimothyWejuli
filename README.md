@@ -1,8 +1,59 @@
 # Hi, I'm Timothy Wejuli
 
-**System Administration | Cloud Engineering | Infrastructure as Code**
+**Cloud Engineering | Infrastructure as Code | System Administration**
 
 I deploy, secure, and troubleshoot Azure infrastructure with Terraform, and I administer Windows Server, Active Directory, and Linux environments. Each project below starts with a real business problem, is built hands-on from zero, and documents what broke and how I fixed it. My work covers access control (RBAC), patch management, security monitoring with a SIEM, ServiceNow ITSM workflows, and PowerShell automation.
+
+## Recent Cloud Projects
+
+My three most recent hands-on cloud labs, newest first.
+
+### Lift & Shift Migration: AWS to Azure
+
+[View the project repository](https://github.com/TimothyWejuli/lift-and-shift-migration) · [Watch the video walkthrough](https://www.loom.com/share/06f5448dfb4940d08986754f81430198)
+
+**Business problem:** Moving a production server between clouds by hand is risky. The server can end up undersized, cost more than planned or go down during cutover, and nobody can prove it will work until it is live. This lab builds both clouds with Terraform, then uses Azure Migrate to discover, assess, replicate, test and cut over a running Windows Server from AWS EC2 to Azure.
+
+| Focus | Tools and technologies |
+| --- | --- |
+| Build the AWS source and Azure target from my PC | Terraform (AWS and AzureRM providers), PowerShell |
+| Deploy a Windows Server 2022 source server in AWS | AWS EC2, VPC, security groups, IAM, AWS CLI |
+| Discover the running server over WinRM | Azure Migrate discovery appliance, WinRM, Windows Firewall |
+| Confirm it is ready for Azure and estimate the monthly cost | Azure Migrate assessment, Ready for lift and shift, $41.78/month |
+| Copy the server while it keeps running | Replication appliance, Mobility agent, Recovery Services vault |
+| Test the copy, then cut over | Test migration, cleanup, migrate to `rg-migrate-target-timothy` |
+| Troubleshoot deployment and replication errors | Azure CLI, Quotas, `Test-NetConnection`, Terraform |
+
+### Implementing Governance and Security Hardening
+
+[View the project repository](https://github.com/TimothyWejuli/implementing-governance-and-security-hardening) · [Watch the video walkthrough](https://www.loom.com/share/f1a71965c3be4a1684d708f59747fd54)
+
+**Business problem:** A new team member with too much access, an oversized VM, or a forgotten resource can each cause a security incident or a surprise bill. This lab puts three controls on one resource group so a new user can look but not change anything, only an approved VM size can be deployed, and the admin gets an email before spending gets out of hand. Each control is mapped to the NIST Cybersecurity Framework.
+
+| Focus | Tools and technologies |
+| --- | --- |
+| Create a test user with no access by default | Microsoft Entra ID |
+| Give the user view-only access to one resource group | Azure RBAC, built-in Reader role |
+| Prove the user cannot create resources | Separate browser session, `AuthorizationFailed` |
+| Allow only one approved VM size | Azure Policy, "Allowed virtual machine size SKUs", `Standard_B1s` |
+| Prove the policy blocks other sizes, even for the Owner | VM Review + create, `RequestDisallowedByPolicy` |
+| Alert before spending reaches $50 a month | Cost Management budget, 80% actual and 100% forecasted alerts |
+| Remove the resource group and test user after testing | Azure Portal, Microsoft Entra ID |
+
+### Modernize to SQL PaaS
+
+[View the project repository](https://github.com/TimothyWejuli/azure-sql-keyvault-managed-identity-lab) · [Watch the video walkthrough](https://www.loom.com/share/b808c626ccc44ec2b4497085ea4515ab)
+
+**Business problem:** A web server that keeps the database password in a file hands that password to anyone who gets onto the server. This lab moves the database to Azure SQL, stores the password in Key Vault, and gives the web server read-only access to it without any stored credentials.
+
+| Focus | Tools and technologies |
+| --- | --- |
+| Replace a self-managed database VM with a managed database | Azure SQL Database, logical SQL server |
+| Store the database admin password as a secret | Azure Key Vault, Azure RBAC, Key Vault Administrator |
+| Give the web server its own identity with read-only secret access | System-assigned managed identity, Key Vault Secrets User |
+| Prove the identity can read the secret but not change it | `curl`, Azure Instance Metadata Service, HTTP 200 and 403 |
+| Check that the web server can reach the SQL server | Bash `/dev/tcp` test on port 1433 |
+| Troubleshoot SSH key and vault name errors | OpenSSH, PowerShell, `ssh -i` |
 
 ## Infrastructure as Code and Cloud Labs
 
@@ -82,37 +133,6 @@ Azure services deployed and tested through the Azure portal, each with a video w
 | Turn on static website hosting with an index and error document | Static website hosting, `$web` container |
 | Confirm the endpoint was live before adding content | Browser test, HTTP 404 `WebContentNotFound` |
 | Upload the site and confirm it loads over HTTPS | Blob upload, `index.html`, primary endpoint |
-
-### Modernize to SQL PaaS
-
-[View the project repository](https://github.com/TimothyWejuli/azure-sql-keyvault-managed-identity-lab) · [Watch the video walkthrough](https://www.loom.com/share/b808c626ccc44ec2b4497085ea4515ab)
-
-**Business problem:** A web server that keeps the database password in a file hands that password to anyone who gets onto the server. This lab moves the database to Azure SQL, stores the password in Key Vault, and gives the web server read-only access to it without any stored credentials.
-
-| Focus | Tools and technologies |
-| --- | --- |
-| Replace a self-managed database VM with a managed database | Azure SQL Database, logical SQL server |
-| Store the database admin password as a secret | Azure Key Vault, Azure RBAC, Key Vault Administrator |
-| Give the web server its own identity with read-only secret access | System-assigned managed identity, Key Vault Secrets User |
-| Prove the identity can read the secret but not change it | `curl`, Azure Instance Metadata Service, HTTP 200 and 403 |
-| Check that the web server can reach the SQL server | Bash `/dev/tcp` test on port 1433 |
-| Troubleshoot SSH key and vault name errors | OpenSSH, PowerShell, `ssh -i` |
-
-### Implementing Governance and Security Hardening
-
-[View the project repository](https://github.com/TimothyWejuli/implementing-governance-and-security-hardening) · [Watch the video walkthrough](https://www.loom.com/share/f1a71965c3be4a1684d708f59747fd54)
-
-**Business problem:** A new team member with too much access, an oversized VM, or a forgotten resource can each cause a security incident or a surprise bill. This lab puts three controls on one resource group so a new user can look but not change anything, only an approved VM size can be deployed, and the admin gets an email before spending gets out of hand. Each control is mapped to the NIST Cybersecurity Framework.
-
-| Focus | Tools and technologies |
-| --- | --- |
-| Create a test user with no access by default | Microsoft Entra ID |
-| Give the user view-only access to one resource group | Azure RBAC, built-in Reader role |
-| Prove the user cannot create resources | Separate browser session, `AuthorizationFailed` |
-| Allow only one approved VM size | Azure Policy, "Allowed virtual machine size SKUs", `Standard_B1s` |
-| Prove the policy blocks other sizes, even for the Owner | VM Review + create, `RequestDisallowedByPolicy` |
-| Alert before spending reaches $50 a month | Cost Management budget, 80% actual and 100% forecasted alerts |
-| Remove the resource group and test user after testing | Azure Portal, Microsoft Entra ID |
 
 ## System Administration and Security Labs
 
