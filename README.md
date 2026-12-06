@@ -6,7 +6,23 @@ I deploy, secure, and troubleshoot Azure infrastructure with Terraform, and I ad
 
 ## Recent Cloud Projects
 
-My three most recent hands-on cloud labs, newest first.
+My most recent hands-on cloud labs, newest first.
+
+### Cost Dashboard with Terraform
+
+[View the project repository](https://github.com/TimothyWejuli/cost-dashboard-with-terraform) · [Watch the video walkthrough](https://www.loom.com/share/cdaa2501aae549e1852485cb4497f94e)
+
+**Business problem:** Teams running many Azure resources often don't notice overspending until the invoice arrives. This lab uses Terraform to deploy a monthly budget with alerts at set thresholds, routes those alerts to email and a Logic App, and adds a workbook that shows which resource groups are driving the spend.
+
+| Focus | Tools and technologies |
+| --- | --- |
+| Deploy the cost controls with one apply | Terraform, `azurerm` provider, 6 resources |
+| Set a $200 monthly budget with alerts at 25%, 50% and 100% of actual cost | Cost Management budgets |
+| Send alerts to the owner's email and a Logic App | Azure Monitor action group, Common Alert Schema |
+| Send a custom alert email with the full alert payload | Logic Apps, HTTP request trigger, Office 365 Outlook, `string(triggerBody())` |
+| Show month-to-date cost by resource group | Azure Workbooks, Cost Management Query API, JSON Path |
+| Stream subscription activity logs to a workspace | Diagnostic settings, Log Analytics |
+| Troubleshoot trigger, email body and workbook query errors | `TriggerRequestMethodNotValid`, workbook parameters, Resource Graph vs Cost Management |
 
 ### Lift & Shift Migration: AWS to Azure
 
