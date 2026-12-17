@@ -8,6 +8,23 @@ I deploy, secure, and troubleshoot Azure infrastructure with Terraform, and I ad
 
 My most recent hands-on cloud labs, newest first.
 
+### Azure Backup System
+
+[View the project repository](https://github.com/TimothyWejuli/azure-backup-system) · [Watch the video walkthrough](https://www.loom.com/share/a2d66aea173c41c593a9f5e4b8e7437f)
+
+**Business problem:** Many small businesses still back up by hand by copying files to an external drive when someone remembers to. That fails quietly: the drive sits in the same office as the original data, nobody notices missed backups, and an overwritten file is gone for good. This lab uses Terraform to replace that process with geo-redundant Azure storage that keeps version history, tiers aging data to cheaper storage, emails a daily confirmation and alerts the owner if backups stop.
+
+| Focus | Tools and technologies |
+| --- | --- |
+| Deploy the backup system with one apply | Terraform, `azurerm` provider, variables, tfvars, sensitive outputs |
+| Keep a copy of business files in a second region | Azure Storage, GRS replication, TLS 1.2 minimum, private containers |
+| Recover overwritten or deleted files | Blob versioning, 30-day blob and container soft delete |
+| Cut storage costs as data ages | Lifecycle policy: Cool at 30 days, Archive at 90, delete at 365 |
+| Alert the owner if no backups arrive for 24 hours | Azure Monitor metric alert on PutBlob/PutBlock, action group |
+| Email a daily confirmation at 8 AM | Logic Apps recurrence trigger, Azure Blob Storage and Office 365 connectors |
+| Log who reads, writes and deletes backup data | Diagnostic settings, Log Analytics |
+| Troubleshoot workflow errors and recover a deleted container | Recurrence validation, `Lists_blobsV2` expression fix, `yyyy-MM-dd` format, container undelete |
+
 ### Cost Dashboard with Terraform
 
 [View the project repository](https://github.com/TimothyWejuli/cost-dashboard-with-terraform) · [Watch the video walkthrough](https://www.loom.com/share/cdaa2501aae549e1852485cb4497f94e)
