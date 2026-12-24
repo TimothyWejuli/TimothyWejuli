@@ -12,13 +12,15 @@ My most recent hands-on cloud labs, newest first.
 
 [View the project repository](https://github.com/TimothyWejuli/inventory-tracker) · [Watch the video walkthrough](https://www.loom.com/share/c0df3e09f24e49dcbf747e2fd1a233bf)
 
-**Business problem:** Small retailers often track stock in a spreadsheet that someone updates after the fact. Counts drift, nobody notices a product running low until the shelf is empty, and reordering is a guess. This lab uses Terraform to build an event-driven inventory system on Azure, then a Logic App reads stock every morning, asks an Azure OpenAI model which products to reorder, and emails the recommendation.
+**Business problem:** Small retailers often track stock in a spreadsheet that someone updates after the fact. Counts drift, nobody notices a product running low until the shelf is empty, and reordering is a guess. This lab uses Terraform to build an inventory system on Azure. A Logic App, set to run every morning, reads stock, asks an Azure OpenAI model which products to reorder, and emails the recommendation.
+
+**Status:** The restock email works end to end. The function that updates stock after each sale is written but not deployed yet, so a sale hasn't been tested end to end.
 
 | Focus | Tools and technologies |
 | --- | --- |
 | Deploy the whole environment with one apply | Terraform, AzureRM 4.x, variables, sensitive values, outputs |
-| Record each sale as a message | Azure Service Bus queue `sale-events`, max 3 deliveries |
-| Update stock and flag low stock from each sale | Python Azure Function (Service Bus trigger), pyodbc |
+| Provide a queue for sale messages (created, not yet tested with a sale) | Azure Service Bus queue `sale-events`, max 3 deliveries |
+| Update stock and flag low stock from each sale (code written, not yet deployed) | Python Azure Function (Service Bus trigger), pyodbc |
 | Keep inventory in a real database | Azure SQL Database, TLS 1.2, firewall rules |
 | Keep passwords and keys out of code | Azure Key Vault (RBAC), managed identities, Key Vault Secrets User |
 | Email an AI restock recommendation every morning | Logic Apps recurrence, SQL connector, HTTP action, Azure OpenAI `gpt-5-mini`, Office 365 Outlook |
