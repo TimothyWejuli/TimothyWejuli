@@ -8,6 +8,22 @@ I deploy, secure, and troubleshoot Azure infrastructure with Terraform, and I ad
 
 My most recent hands-on cloud labs, newest first.
 
+### HIPAA-Aligned Hub and Spoke Network
+
+[View the project repository](https://github.com/TimothyWejuli/azure-hipaa-hub-spoke-network) · [Watch the video walkthrough](https://www.loom.com/share/91026117218f47b28dc4e8413374fb1a)
+
+**Business problem:** On a flat network, one infected machine can become a path toward patient records, and without logs nobody can say what was attempted. This lab uses Terraform to put clinical and analytics systems on separate Azure networks, send traffic between them and out to the internet through one firewall, and log what was refused. It is HIPAA-aligned, not a certified or fully compliant environment.
+
+| Focus | Tools and technologies |
+| --- | --- |
+| Build the network from code, with a switch for the hourly services | Terraform, AzureRM 4.x, `count`, `for_each`, variables |
+| Block clinical systems from reaching analytics (tested and logged) | Azure Firewall Standard, route tables, network security groups |
+| Limit outbound traffic to approved sites (tested and logged) | Azure Firewall application rules, HTTPS only |
+| Sign in to servers that have no public IP | Azure Bastion, VNet peering |
+| Refuse outside access to the secrets vault (tested and logged) | Azure Key Vault network rules, RBAC |
+| Keep an audit trail | Log Analytics, KQL, VNet flow logs, 90-day retention |
+| Troubleshoot deployment errors | VM capacity and quota limits, failed flow log, firewall platform error |
+
 ### AI Inventory Tracker with Azure Functions
 
 [View the project repository](https://github.com/TimothyWejuli/inventory-tracker) · [Watch the video walkthrough](https://www.loom.com/share/c0df3e09f24e49dcbf747e2fd1a233bf)
