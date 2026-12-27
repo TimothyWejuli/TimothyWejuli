@@ -16,12 +16,12 @@ My most recent hands-on cloud labs, newest first.
 
 | Focus | Tools and technologies |
 | --- | --- |
-| Build the network from code, with a switch for the hourly services | Terraform, AzureRM 4.x, `count`, `for_each`, variables |
-| Block clinical systems from reaching analytics (tested and logged) | Azure Firewall Standard, route tables, network security groups |
+| Build the network from code, with a switch for the hourly services | Terraform, AzureRM 4.x, virtual networks, network security groups |
+| Block clinical systems from reaching analytics (tested and logged) | Azure Firewall Standard, route tables |
 | Limit outbound traffic to approved sites (tested and logged) | Azure Firewall application rules, HTTPS only |
 | Sign in to servers that have no public IP | Azure Bastion, VNet peering |
 | Refuse outside access to the secrets vault (tested and logged) | Azure Key Vault network rules, RBAC |
-| Keep an audit trail | Log Analytics, KQL, VNet flow logs, 90-day retention |
+| Keep firewall and vault logs for 90 days, with flow logs turned on | Log Analytics, KQL, VNet flow logs |
 | Troubleshoot deployment errors | VM capacity and quota limits, failed flow log, firewall platform error |
 
 ### AI Inventory Tracker with Azure Functions
