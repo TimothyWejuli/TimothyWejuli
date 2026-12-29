@@ -24,6 +24,25 @@ My most recent hands-on cloud labs, newest first.
 | Keep firewall and vault logs for 90 days, with flow logs turned on | Log Analytics, KQL, VNet flow logs |
 | Troubleshoot deployment errors | VM capacity and quota limits, failed flow log, firewall platform error |
 
+### DFS File Migration and Replication
+
+[View the project repository](https://github.com/TimothyWejuli/dfs-file-migration-replication-lab) · [Watch the video walkthrough](https://www.loom.com/share/825d5dea095d47428c991d88c22073df)
+
+**Business problem:** Many organizations map users' drives straight to a file server name, so replacing that server means touching every desktop, scheduling downtime, and risking lost access to files people need. This lab uses Terraform to build the environment on Azure, then moves a Finance file share to a new server behind a DFS namespace, so the user keeps the same F: drive through the cutover.
+
+**Status:** The migration and cutover work end to end. Rolling back to the original server hasn't been tested yet.
+
+| Focus | Tools and technologies |
+| --- | --- |
+| Deploy a domain controller, two file servers, and a Windows 11 client | Terraform, AzureRM, network security group, nightly auto-shutdown |
+| Limit the Finance share to one security group and back up its permissions | Active Directory, SMB, NTFS permissions, `icacls` |
+| Give users a path that isn't tied to one server | DFS Namespaces, `\\lab.local\Files\Finance` |
+| Copy 501 files (200 MB) to the new server with 0 failures | `robocopy` with file security preserved |
+| Keep both servers in sync (tested with a new file) | DFS Replication, `RG-Finance` replication group |
+| Switch users to the new server without changing their drive | DFS folder targets, 300-second referral cache |
+| Confirm replication is healthy after cutover | DFS Replication health report, 0 errors and 0 warnings |
+| Troubleshoot name resolution, remoting, and deployment errors | DNS records, Kerberos, WinRM, Azure quota and capacity limits |
+
 ### AI Inventory Tracker with Azure Functions
 
 [View the project repository](https://github.com/TimothyWejuli/inventory-tracker) · [Watch the video walkthrough](https://www.loom.com/share/c0df3e09f24e49dcbf747e2fd1a233bf)
